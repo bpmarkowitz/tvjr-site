@@ -88,6 +88,12 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
 }
 .cta:hover { text-decoration: none; opacity: 0.85; }
+.hero p.trial {
+  margin: 14px auto 0;
+  max-width: 30em;
+  font-size: 15px;
+  color: var(--secondary);
+}
 
 /* HomeView: the photo on top, with its screen cut out; screenshots sit behind the opening.
    The opening is 640×640 at (50, 51) in the 741×880 image, padded a pixel under the bezel. */
