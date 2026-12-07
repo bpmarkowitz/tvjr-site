@@ -88,6 +88,10 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
 }
 .cta:hover { text-decoration: none; opacity: 0.85; }
+/* Apple's official badge, unmodified. Black on light, white on dark. */
+.badge { display: inline-block; margin-top: 28px; line-height: 0; }
+.badge img { height: 54px; width: auto; }
+.badge:hover { opacity: 0.85; }
 .hero p.trial {
   margin: 14px auto 0;
   max-width: 30em;
