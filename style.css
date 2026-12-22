@@ -247,28 +247,29 @@ a:hover { text-decoration: underline; }
   color: var(--secondary);
   font-size: 15px;
 }
-.shots {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 40px;
-  max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.shots figure { margin: 0; }
-.shots img {
+.step { display: flex; flex-direction: column; }
+/* Consistent padding between the text and the image in every card. The three
+   copy blocks are the same length, so the images line up at the top too. */
+.step-shot {
+  margin-top: 24px;
   width: 100%;
   height: auto;
-  border-radius: 24px;
+  border-radius: 18px;
   border: 1px solid var(--hairline);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
 }
-.shots figcaption {
-  margin-top: 14px;
-  text-align: center;
-  color: var(--secondary);
-  font-size: 14px;
+/* Clip the phone screenshots to the HomeView device's height (crop the bottom). */
+.step-shot:not(.step-shot--device) {
+  aspect-ratio: 900 / 1069;
+  object-fit: cover;
+  object-position: top;
+}
+/* The HomeView device mockup is a transparent PNG that floats — no card frame.
+   Match the phone shots' width and center it vertically in the equal-height card. */
+.step-shot--device {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Plain pages (Support, Privacy) */
@@ -306,8 +307,7 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 760px) {
   .cards, .features, .steps { grid-template-columns: 1fr; }
-  .shots { grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: none; }
-  .shots figcaption { font-size: 12px; }
+  .step-shot { max-width: 320px; }
   .site-nav { gap: 16px; }
   .brand span { font-size: 28px; }
   .brand .logo { width: 27px; height: 36px; }
